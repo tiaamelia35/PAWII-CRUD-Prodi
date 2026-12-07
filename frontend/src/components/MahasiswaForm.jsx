@@ -10,29 +10,22 @@ function validate(form) {
   return errors;
 }
 
-function MahasiswaForm({
-  onTambah,
-  mahasiswaDiedit,
-  onSimpanEdit,
-  onBatalEdit
-}) {
-  const [form, setForm] = useState({ nama: "", nim: "" });
+function MahasiswaForm({ onSimpan, prodiList, editing, onBatal }) {
+  const [form, setForm] = useState({ nama: "", nim: "", prodiId: "" });
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
 
   useEffect(() => {
-    if (mahasiswaDiedit) {
+    if (editing) {
       setForm({
-        nama: mahasiswaDiedit.nama,
-        nim: mahasiswaDiedit.nim
+        nama: editing.nama || "",
+        nim: editing.nim || "",
+        prodiId: editing.prodiId?._id || editing.prodiId || "",
       });
     } else {
-      setForm({ nama: "", nim: "" });
+      setForm({ nama: "", nim: "", prodiId: "" });
     }
-
-    setErrors({});
-    setTouched({});
-  }, [mahasiswaDiedit]);
+  }, [editing]);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -42,33 +35,20 @@ function MahasiswaForm({
   function handleBlur(e) {
     const { name } = e.target;
     setTouched((prev) => ({ ...prev, [name]: true }));
-    setErrors(validate(form));
-  }
-
-  function handleBatal() {
-    setForm({ nama: "", nim: "" });
-    setErrors({});
-    setTouched({});
-    onBatalEdit();
+    setErrors(validate({ ...form }));
   }
 
   function handleSubmit(e) {
     e.preventDefault();
-
     const validationErrors = validate(form);
     setErrors(validationErrors);
     setTouched({ nama: true, nim: true });
-
     if (Object.keys(validationErrors).length > 0) return;
 
-    if (mahasiswaDiedit) {
-      onSimpanEdit({ ...form });
-    } else {
-      onTambah({ ...form });
-      setForm({ nama: "", nim: "" });
-      setTouched({});
-      setErrors({});
-    }
+    onSimpan({ ...form, prodiId: form.prodiId || undefined });
+    setForm({ nama: "", nim: "", prodiId: "" });
+    setTouched({});
+    setErrors({});
   }
 
   return (
@@ -81,9 +61,7 @@ function MahasiswaForm({
           onChange={handleChange}
           onBlur={handleBlur}
         />
-        {touched.nama && errors.nama && (
-          <span className="error">{errors.nama}</span>
-        )}
+        {touched.nama && errors.nama && <span className="error">{errors.nama}</span>}
       </div>
 
       <div className="field">
@@ -94,20 +72,30 @@ function MahasiswaForm({
           onChange={handleChange}
           onBlur={handleBlur}
         />
-        {touched.nim && errors.nim && (
-          <span className="error">{errors.nim}</span>
-        )}
+        {touched.nim && errors.nim && <span className="error">{errors.nim}</span>}
       </div>
 
-      <button type="submit" disabled={Object.keys(validate(form)).length > 0}>
-        {mahasiswaDiedit ? "Simpan" : "Tambah"}
-      </button>
+      <div className="field">
+        <select
+          name="prodiId"
+          value={form.prodiId}
+          onChange={handleChange}
+        >
+          <option value="">Pilih prodi (opsional)</option>
+          {prodiList.map((prodi) => (
+            <option key={prodi._id} value={prodi._id}>{prodi.nama}</option>
+          ))}
+        </select>
+      </div>
 
-      {mahasiswaDiedit && (
-        <button type="button" onClick={handleBatal}>
-          Batal
+      <div className="form-actions">
+        <button type="submit" disabled={Object.keys(validate(form)).length > 0}>
+          {editing ? "Simpan Perubahan" : "Tambah"}
         </button>
-      )}
+        {editing && (
+          <button type="button" className="secondary" onClick={onBatal}>Batal</button>
+        )}
+      </div>
     </form>
   );
 }

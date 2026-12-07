@@ -39,6 +39,10 @@
   border-radius: 8px;
   padding: 14px 16px;
   text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .card h3 {
@@ -80,6 +84,42 @@
   font-size: 15px;
   border: 1px solid #d0d0d5;
   border-radius: 6px;
+}
+
+.mahasiswa-form select,
+.login-form select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #d0d0d5;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.form-actions,
+.card-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.card-actions button,
+.form-actions button {
+  padding: 8px 14px;
+  border: 1px solid #d0d0d5;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.card-actions .danger {
+  color: #b42318;
+  border-color: #f0b9b3;
+}
+
+.form-actions button.secondary {
+  color: #444;
 }
 
 .mahasiswa-form .error {
@@ -157,145 +197,4 @@
   font-size: 12px;
   color: #999;
   text-align: center;
-}
-
-.card button {
-  padding: 6px 16px;
-  font-size: 13px;
-  border: 1px solid #d0d0d5;
-  border-radius: 6px;
-  background: #fff;
-  color: #1a1a1a;
-  cursor: pointer;
-}
-
-.card button + button {
-  margin-left: 8px;
-}
-
-
-/* =========================
-   PRODI
-========================= */
-
-
-/* =========================
-   PRODI
-========================= */
-
-.prodi-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.prodi-item {
-  border: 1px solid #e2e2e6;
-  border-radius: 8px;
-  padding: 14px 16px;
-  text-align: left;
-}
-
-.prodi-item h3 {
-  margin: 0 0 4px;
-  font-size: 16px;
-}
-
-.prodi-item p {
-  margin: 0 0 12px;
-  color: #666;
-  font-size: 14px;
-}
-
-.prodi-item button {
-  padding: 6px 16px;
-  font-size: 13px;
-  border: 1px solid #d0d0d5;
-  border-radius: 6px;
-  background: #fff;
-  color: #1a1a1a;
-  cursor: pointer;
-}
-
-.prodi-item button + button {
-  margin-left: 8px;
-}
-
-/* Form Prodi */
-.prodi-form {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-bottom: 20px;
-  padding: 16px;
-  border: 1px solid #e2e2e6;
-  border-radius: 8px;
-}
-
-.prodi-form input,
-.prodi-form select {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 10px 14px;
-  font-size: 15px;
-  border: 1px solid #d0d0d5;
-  border-radius: 6px;
-}
-
-.prodi-form button {
-  align-self: flex-start;
-  padding: 8px 20px;
-  font-size: 14px;
-  border: none;
-  border-radius: 6px;
-  background: #7a0c2e;
-  color: #fff;
-  cursor: pointer;
-}
-
-
-/* Form Prodi */
-.prodi-form {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 20px;
-  padding: 16px;
-  border: 1px solid #e2e2e6;
-  border-radius: 8px;
-}
-
-.mahasiswa-form input {
-  box-sizing: border-box;
-  padding: 10px 14px;
-  font-size: 15px;
-  border: 1px solid #d0d0d5;
-  border-radius: 6px;
-}
-  
-.prodi-form select {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 10px 14px;
-  font-size: 15px;
-  border: 1px solid #d0d0d5;
-  border-radius: 6px;
-}
-
-.prodi-form button {
-  align-self: flex-start;
-  padding: 8px 20px;
-  font-size: 14px;
-  border: none;
-  border-radius: 6px;
-  background: #7a0c2e;
-  color: #fff;
-  cursor: pointer;
-}
-
-.prodi-form .field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-bottom: 8px;
 }

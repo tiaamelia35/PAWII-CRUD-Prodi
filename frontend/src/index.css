@@ -8,21 +8,3 @@ body {
   background: #fafafa;
   color: #1a1a1a;
 }
-
-:root {
-  color-scheme: light;
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-}
-
-body {
-  margin: 0;
-  background: #fafafa;
-  color: #1a1a1a;
-}
-
-.card button {
-  margin-right: 10px;
-  margin-top: 10px;
-  padding: 8px 16px;
-  cursor: pointer;
-}

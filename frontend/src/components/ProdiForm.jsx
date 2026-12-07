@@ -1,111 +1,45 @@
+import { useState } from "react";
 
-import { useEffect, useState } from "react";
-
-function ProdiForm({
-  onTambah,
-  prodiDiedit,
-  onSimpanEdit,
-  onBatalEdit,
-}) {
-  const [form, setForm] = useState({
-    nama: "",
-    jenjang: "S1",
-  });
-
-  const [error, setError] = useState("");
-  const [touched, setTouched] = useState(false);
-
-  useEffect(() => {
-    if (prodiDiedit) {
-      setForm({
-        nama: prodiDiedit.nama,
-        jenjang: prodiDiedit.jenjang,
-      });
-    } else {
-      setForm({ nama: "", jenjang: "S1" });
-    }
-
-    setError("");
-    setTouched(false);
-  }, [prodiDiedit]);
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  }
-
-  function handleBlur() {
-    setTouched(true);
-    setError(form.nama.trim() ? "" : "Nama Prodi wajib diisi");
-  }
-
-  function handleBatal() {
-    setForm({ nama: "", jenjang: "S1" });
-    setError("");
-    setTouched(false);
-    onBatalEdit();
-  }
+function ProdiForm({ onSimpan, editing, onBatal }) {
+  const [nama, setNama] = useState(editing?.nama || "");
+  const [jenjang, setJenjang] = useState(editing?.jenjang || "S1");
 
   async function handleSubmit(e) {
     e.preventDefault();
-
-    if (!form.nama.trim()) {
-      setError("Nama Prodi wajib diisi");
-      setTouched(true);
-      return;
-    }
-
-    const data = {
-      nama: form.nama.trim(),
-      jenjang: form.jenjang,
-    };
-
-    if (prodiDiedit) {
-      await onSimpanEdit(data);
-    } else {
-      await onTambah(data);
-      setForm({ nama: "", jenjang: "S1" });
-      setError("");
-      setTouched(false);
+    const berhasil = await onSimpan({ nama, jenjang });
+    if (berhasil && !editing) {
+      setNama("");
+      setJenjang("S1");
     }
   }
 
   return (
-    <form className="prodi-form" onSubmit={handleSubmit} noValidate>
+    <form className="mahasiswa-form" onSubmit={handleSubmit}>
       <div className="field">
         <input
-          name="nama"
-          placeholder="Nama"
-          value={form.nama}
-          onChange={handleChange}
-          onBlur={handleBlur}
+          value={nama}
+          onChange={(e) => setNama(e.target.value)}
+          placeholder="Nama Program Studi"
+          required
         />
-        {touched && error && (
-          <span className="error">{error}</span>
-        )}
       </div>
-
       <div className="field">
-        <select
-          name="jenjang"
-          value={form.jenjang}
-          onChange={handleChange}
-        >
+        <select value={jenjang} onChange={(e) => setJenjang(e.target.value)}>
           <option value="D3">D3</option>
           <option value="S1">S1</option>
           <option value="S2">S2</option>
         </select>
       </div>
-
-      <button type="submit" disabled={!form.nama.trim()}>
-        {prodiDiedit ? "Simpan" : "Tambah"}
-      </button>
-
-      {prodiDiedit && (
-        <button type="button" onClick={handleBatal}>
-          Batal
+      <div className="form-actions">
+        <button type="submit">
+          {editing ? "Simpan Perubahan" : "Tambah Prodi"}
         </button>
-      )}
+        {editing && (
+          <button type="button" className="secondary" onClick={onBatal}>
+            Batal
+          </button>
+        )}
+      </div>
     </form>
   );
 }
